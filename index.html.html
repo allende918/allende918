@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagen en Movimiento con Borde</title>
+
+    
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #1a1a1a;
+            margin: 0;
+        }
+
+        /* Contenedor y Animación del Borde */
+        .contenedor-imagen {
+            width: 300px;
+            height: 300px;
+            border: 8px solid transparent; /* Borde inicial invisible */
+            border-radius: 50%;
+            overflow: hidden;
+            /* Animación: nombre duración tipo repetición */
+            animation: moverBorde 3s ease-in-out infinite alternate;
+        }
+
+        /* Estilos de la imagen */
+        .contenedor-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Animación para que la imagen rote constantemente */
+            animation: girarImagen 10s linear infinite;
+        }
+
+        /* Keyframes para el movimiento y color del borde */
+        @keyframes moverBorde {
+            0% {
+                border-color: #ff0055;
+                transform: translateX(-50px) scale(0.95);
+            }
+            100% {
+                border-color: #00ffaa;
+                transform: translateX(50px) scale(1.05);
+            }
+        }
+
+        /* Keyframes para la rotación de la imagen */
+        @keyframes girarImagen {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-imagen">
+        <img src="https://media.istockphoto.com/id/2171469159/es/foto/flor-de-girasol-brillante-primer-plano-de-un-girasol-en-plena-floraci%C3%B3n-creando-un-fondo.jpg?s=612x612&w=0&k=20&c=J5LziMN1pUgPa1KgsO2_B4_IvT0uaGiGwFjk4fHtbs0=" alt="Imagen en movimiento">
+    </div>
+
+</body>
+</html>
